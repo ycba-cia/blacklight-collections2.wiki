@@ -1,0 +1,5 @@
+deploy blacklight_collections to 10-5-96-187
+git clone https://github.com/ycba-cia/blacklight-collections2.git
+add config/local_env.yml
+gem install bundler
+!to do  install ruby 2.4.1 
