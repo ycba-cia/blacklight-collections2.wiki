@@ -15,4 +15,5 @@ bin/rails db:migrate RAILS_ENV=development
 start frontend:
 rails s > /app/blacklight-collections2.log 2>&1 &
 
+start solr:
 bin/solr start
