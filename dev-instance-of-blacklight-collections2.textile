@@ -17,3 +17,4 @@ rails s > /app/blacklight-collections2.log 2>&1 &
 
 start solr:
 bin/solr start
+bin/solr create -c ycba-collections1 -s 2 -rf 2
