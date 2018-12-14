@@ -1,5 +1,18 @@
 deploy blacklight_collections to 10-5-96-187
 git clone https://github.com/ycba-cia/blacklight-collections2.git
 add config/local_env.yml
-gem install bundler
-!to do  install ruby 2.4.1 
+
+ruby install on 10.5.96.187
+gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB
+http://cheat.errtheblog.com/s/rvm
+gem install pg -v '0.21.0'
+sudo yum install postgresql-devel
+git:
+	https://github.com/joshnh/Git-Commands
+bundle exec puma -C config/puma.rb
+bin/rails db:migrate RAILS_ENV=development
+
+start frontend:
+rails s > /app/blacklight-collections2.log 2>&1 &
+
+bin/solr start
