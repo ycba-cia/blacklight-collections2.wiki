@@ -1,0 +1,6 @@
+<route autoStartup="true">
+      <from uri="quartz2://lidoTimer/startLido?cron=0+30+22+?+*+SAT" />
+<route autoStartup="true">
+     <from uri="quartz2://lidoTimer/startMarcHarvest?cron=0+0+22+?+*+SAT" />     
+<route autoStartup="true">
+      <from uri="file://{{harvested.marc}}?recursive=true&amp;noop=true&amp;scheduler=quartz2&amp;scheduler.cron=0+30+22+?+*+SAT" /
