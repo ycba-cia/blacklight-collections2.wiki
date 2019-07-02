@@ -1,0 +1,22 @@
+https://bitnami.com/stack/solr/cloud/aws/amis
+Test solr 8.0.0 (ycba.cloud@yale.edu)
+/Users/ermadmix/Documents/awskeys/ycba/ycba-dev-key.pem
+http://ec2-18-232-115-225.compute-1.amazonaws.com:8983/solr/#/
+ssh -i "ycba-instance-test1.pem" ubuntu@ec2-18-232-115-225.compute-1.amazonaws.com
+sudo su -
+su solr
+Cd /opt/apache-solr
+bin/solr create -c ycba_blacklight
+https://docs.bitnami.com/bch/infrastructure/solr/administration/control-services/
+sudo /opt/bitnami/ctlscript.sh status
+http://ec2-18-232-115-225.compute-1.amazonaws.com:8983/solr/#/ycba_blacklight
+add template: /opt/bitnami/apache-solr/server/solr/security.json
+https://lucidworks.com/post/securing-solr-basic-auth-permission-rules/
+
+curl --user solr:SolrRocks http://localhost:8983/solr/admin/authentication -H 'Content-type:application/json' -d '{"set-user": {"solr_user":"********",}}'
+
+curl --user solr:SolrRocks http://localhost:8983/solr/admin/authentication -H 'Content-type:application/json' -d '{"delete-user": ["solr"]}'
+
+curl --user solr_user:******* http://localhost:8983/solr/admin/authorization -H 'Content-type:application/json' -d '{"set-permission":{"name":"collection-admin-edit","role":"admin"}}'
+
+curl --user solr_user:******* http://localhost:8983/solr/admin/authorization -H 'Content-type:application/json' -d '{"delete-permission":2}'
