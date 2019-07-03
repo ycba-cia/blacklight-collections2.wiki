@@ -3,9 +3,10 @@ Test solr 8.0.0 (ycba.cloud@yale.edu)
 /Users/ermadmix/Documents/awskeys/ycba/ycba-dev-key.pem
 http://ec2-18-232-115-225.compute-1.amazonaws.com:8983/solr/#/
 ssh -i "ycba-instance-test1.pem" ubuntu@ec2-18-232-115-225.compute-1.amazonaws.com
+ssh -i "ycba-test.pem" ubuntu@10.5.96.78
 sudo su -
 su solr
-Cd /opt/apache-solr
+Cd /opt/bitnami/apache-solr
 bin/solr create -c ycba_blacklight
 https://docs.bitnami.com/bch/infrastructure/solr/administration/control-services/
 sudo /opt/bitnami/ctlscript.sh status
