@@ -10,6 +10,7 @@ Cd /opt/bitnami/apache-solr
 bin/solr create -c ycba_blacklight
 https://docs.bitnami.com/bch/infrastructure/solr/administration/control-services/
 sudo /opt/bitnami/ctlscript.sh status
+root@ip-10-5-96-78:/opt/bitnami# /opt/bitnami/ctlscript.sh restart solr
 
 use IU to add copy fields
 copyField source="*_ss" dest="*_txt"/>
