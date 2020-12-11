@@ -1,0 +1,26 @@
+require 'sitemap_generator'
+require 'rsolr'
+
+SitemapGenerator::Sitemap.default_host = 'https://collections.britishart.yale.edu'
+SitemapGenerator::Sitemap.create do
+
+solr = RSolr.connect :url => "https://user:<pw>@ciaindex.britishart.yale.edu/solr/ycba_blacklight_prod"
+
+response = solr.post 'select', :params => { # you may need to change the request handler
+      'q'          => '',
+      'fl'         => 'id', # we only need the ids
+      'fq'         => '', # optional filter query
+      'start'      => 0,        
+      'rows'       => 150000,
+      'sort'       => 'id asc'
+    }
+
+response['response']['docs'].each do |doc|
+      add "/catalog/#{doc['id']}"
+      puts doc['id']
+end
+
+end
+SitemapGenerator::Sitemap.ping_search_engines
+----C<>
+cp public/* /Users/ermadmix/Documents/RubymineProjects/blacklight-collections2/public
