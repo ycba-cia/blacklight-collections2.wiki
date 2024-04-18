@@ -1,0 +1,32 @@
+https://bitnami.com/stack/solr/cloud/aws
+https://bitnami.com/stack/solr/cloud/aws/amis 
+	use latest solr 8 (solr8->9 not compatible) 
+	us-east-1	Debian 12 (64-bit)	8.11.3-1	ami-0ae1832688e0160c6
+ssh -i "ycba-test.pem" bitnami@10.5.97.141 (knectar solr)	
+Use private subnet
+Allow 8983 in security group
+Get password in system logs 
+	enter password http://10.5.97.141:8983/solr
+		user:admin
+		pw: ******J3
+
+>solr status
+
+/Users/ermadmix/Documents/awskeys/ycba
+scp -r -i "ycba-test.pem" ubuntu@10.5.96.78:/opt/bitnami/apache-solr/server/solr/ycba_blacklight_dev /Users/ermadmix/Documents/scpbox/ycba_blacklight_dev
+	clean up backup files and directories
+scp -r -i "ycba-test.pem" /Users/ermadmix/Documents/scpbox/ycba_blacklight_dev bitnami@10.5.97.141:/opt/bitnami/solr/server/solr/ycba_blacklight_dev
+bitnami@ip-10-5-97-141:/opt/bitnami/solr/server/solr/ycba_blacklight_dev$ mv core.properties core.properties.1
+bitnami@ip-10-5-97-141:/opt/bitnami/solr/server/solr/ycba_blacklight_dev/data/index$ rm write.lock
+bitnami@ip-10-5-97-141:/opt/bitnami/solr/server/solr$ sudo chown -R bitnami:solr ycba_blacklight_dev/
+bitnami@ip-10-5-97-141:/opt/bitnami/solr/server/solr$ sudo chmod -R 775 ycba_blacklight_dev
+Remove  .DS_Store from ycba_blacklight_dev subdirectories
+http://10.5.97.141:8983/solr/#/~cores/ycba_blacklight_dev
+	Add Core:
+		name: ycba_blacklight_dev
+		instanceDir: ycba_blacklight_dev
+		dataDir: data
+		config: solrconfig.xml
+		schema: managed-schema
+Create F5 for 10.5.97.141 (todo)
+	restrict security group to F5
