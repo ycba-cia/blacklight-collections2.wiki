@@ -1,0 +1,30 @@
+To create a core:
+10.5.96.80:8983/solr/admin/cores?action=CREATE&name=alma_dev1&configSet=_default
+10.5.96.80:8983/solr/admin/cores?action=CREATE&name=alma_dev1&configSet=alma_dev1
+To delete a core
+10.5.96.80:8983/solr/admin/cores?action=UNLOAD&deleteInstanceDir=true&core=alma_dev1
+To reload a core (? maybe use console instead)
+10.5.96.80:8983/solr/admin/cores?action=RELOAD&core=alma_dev1
+set permissions (to avoid 'Error persisting managed schema'):
+bitnami@ip-10-5-96-80:/opt/bitnami/solr/server/solr/configsets$ sudo chown -R bitnami:solr alma_dev1
+bitnami@ip-10-5-96-80:/opt/bitnami/solr/server/solr/configsets/alma_dev1/conf$ chmod -R 775 ./*
+
+added to managed-schema.xml:
+copyField source="*_ss" dest="*_txt"/>
+copyField source="earliestDate_ss" dest="earliestDate_is"/>
+copyField source="latestDate_ss" dest="latestDate_is"/>
+copyField source="physical_heightValue_ss" dest="physical_heightValue_is"/>
+copyField source="physical_widthValue_ss" dest="physical_widthValue_is"/>
+
+caused an error so didn't include:
+<copyField source="subject_geo_ssim" dest="subject_geo_ssim_str" maxChars="256"/>
+<copyField source="geojson_ssim" dest="geojson_ssim_str" maxChars="256"/>
+<copyField source="coordinates" dest="coordinates_ss"/>
+<copyField source="scopeContent" dest="scopeContent_str" maxChars="256"/>
+
+Added from https://ciaindex.britishart.yale.edu/solr/#/ycba_blacklight_prod/files?file=solrconfig.xml full elements:
+ 	<requestHandler name="search" class="solr.SearchHandler" default="true">
+ 	<requestHandler name="document" class="solr.SearchHandler" >
+
+indexed:
+nohup mvn -DskipTests camel:run 2>&1 | rotatelogs -l logs/cc2manual_%Y-%m-%d.log.2 86400 &
