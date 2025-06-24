@@ -17,14 +17,15 @@ copyField source="physical_heightValue_ss" dest="physical_heightValue_is"/>
 copyField source="physical_widthValue_ss" dest="physical_widthValue_is"/>
 
 caused an error so didn't include:
-<copyField source="subject_geo_ssim" dest="subject_geo_ssim_str" maxChars="256"/>
-<copyField source="geojson_ssim" dest="geojson_ssim_str" maxChars="256"/>
-<copyField source="coordinates" dest="coordinates_ss"/>
-<copyField source="scopeContent" dest="scopeContent_str" maxChars="256"/>
+copyField source="subject_geo_ssim" dest="subject_geo_ssim_str" maxChars="256"/>
+copyField source="geojson_ssim" dest="geojson_ssim_str" maxChars="256"/>
+copyField source="coordinates" dest="coordinates_ss"/>
+copyField source="scopeContent" dest="scopeContent_str" maxChars="256"/>
 
 Added from https://ciaindex.britishart.yale.edu/solr/#/ycba_blacklight_prod/files?file=solrconfig.xml full elements:
- 	<requestHandler name="search" class="solr.SearchHandler" default="true">
- 	<requestHandler name="document" class="solr.SearchHandler" >
+ 	requestHandler name="/select" class="solr.SearchHandler" default="true">
+           (deftype = edismax. Not dismax as before)
+ 	requestHandler name="document" class="solr.SearchHandler" >
 
 indexed:
 nohup mvn -DskipTests camel:run 2>&1 | rotatelogs -l logs/cc2manual_%Y-%m-%d.log.2 86400 &
